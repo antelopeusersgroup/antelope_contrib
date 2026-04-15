@@ -51,6 +51,8 @@ def main():
     indent_value = 20
     indent_remark = 40
     indent_all_remarks = False
+    noindent = False # for Literal, prevent indenting
+    next_noindent = False # for Literal, prevent indenting
     opts = []
     args = []
     try:
@@ -124,6 +126,9 @@ def main():
             else:
                 cc = None
             if cc is not None and sline.startswith(cc):
+                if noindent or next_noindent:
+                    noindent = False
+                    next_noindent=False
                 if verbose:
                     print("    closed!!!")
                 closing_char.pop()
@@ -170,6 +175,7 @@ def main():
                     closing_char.append("}")
                     delta = indent_step
                 elif lm:
+                    next_noindent=True
                     delta = indent_step
                     oc = lm.group(1)
                     if oc == r"{":
@@ -182,36 +188,42 @@ def main():
                         closing_char.append("'")
                     else:
                         print("problem: unknown opening character for Literal:", oc)
-        outstr = ""
-        if indent_all_remarks:  # force all remarks to be indented
-            lastblank = False
-        if key is not None:
-            lastblank = False
-            ic = " " * indent
-            outstr = ic + key
-            strlen = len(outstr)
-            # print("ic:%s:%s:" % (ic,outstr))
-        if val is not None:
-            lastblank = False
-            if strlen + 1 > indent_value:
-                outstr += " " + val
-            else:
-                outstr += " " * (indent_value - strlen) + val
-        if remarkonly and lastblank:
-            outstr = "# " + remark.strip()
-            lastblank = True
-        elif remark is not None:
-            remark = remark.strip()
-            lastblank = False
-            strlen = len(outstr)
-            if strlen + 2 > indent_remark:
-                outstr += " # " + remark
-            else:
-                outstr += " " * (indent_remark - strlen) + "# " + remark
-        indent += delta  # change indent level AFTER output!
-        if outstr == "":
-            lastblank = True
-        print(outstr)
+        if noindent:
+            print(line.rstrip())        
+        else:
+            outstr = ""
+            if indent_all_remarks:  # force all remarks to be indented
+                lastblank = False
+            if key is not None:
+                lastblank = False
+                ic = " " * indent
+                outstr = ic + key
+                strlen = len(outstr)
+                # print("ic:%s:%s:" % (ic,outstr))
+            if val is not None:
+                lastblank = False
+                if strlen + 1 > indent_value:
+                    outstr += " " + val
+                else:
+                    outstr += " " * (indent_value - strlen) + val
+            if remarkonly and lastblank:
+                outstr = "# " + remark.strip()
+                lastblank = True
+            elif remark is not None:
+                remark = remark.strip()
+                lastblank = False
+                strlen = len(outstr)
+                if strlen + 2 > indent_remark:
+                    outstr += " # " + remark
+                else:
+                    outstr += " " * (indent_remark - strlen) + "# " + remark
+            indent += delta  # change indent level AFTER output!
+            if outstr == "":
+                lastblank = True
+            print(outstr)
+        if next_noindent:
+            noindent=True        
+            next_noindent=False
 
     return 0
 
