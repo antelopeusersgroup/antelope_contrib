@@ -29,6 +29,20 @@ lit3 &Literal<
 lit4 &Literal`
         ticks
 '
+#a list (table) with a comment inside
+mycommtable &Tbl{
+    val1
+# hideme
+    val3
+    val4    
+}
+myhash &Arr{
+    key1 val1
+        #
+    key3    val3
+  key4 val4      
+
+}
 dict &Arr{ # some remark
     one first value
     two \# # a pound sign as value

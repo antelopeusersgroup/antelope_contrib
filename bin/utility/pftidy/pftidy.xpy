@@ -2,10 +2,10 @@
 Indent antelope parameterfiles
 
 @author      Nikolaus Horn
-@created     Nov 1, 2025
-@version     1.1
+@created     Oct 2, 2026
+@version     1.2
 
-idea is to tidy up antelope parameterfiles
+idea is to tidy up Antelope parameterfiles
 
 name value # remark ->
 name           value                 #
@@ -92,6 +92,7 @@ def main():
     recno = -1
     closing_char = []
     lastblank = True
+    tablecounter = 0
     for line in lines:
         delta = 0
         remarkonly = False
@@ -126,6 +127,8 @@ def main():
             else:
                 cc = None
             if cc is not None and sline.startswith(cc):
+                if tablecounter > 0:
+                    tablecounter -= 1
                 if noindent or next_noindent:
                     noindent = False
                     next_noindent=False
@@ -147,6 +150,7 @@ def main():
                 if tm:
                     closing_char.append("}")
                     delta = indent_step
+                    tablecounter += 1
                 elif am:
                     closing_char.append("}")
                     delta = indent_step
@@ -171,6 +175,7 @@ def main():
                 if tm:
                     closing_char.append("}")
                     delta = indent_step
+                    tablecounter +=1
                 elif am:
                     closing_char.append("}")
                     delta = indent_step
@@ -206,7 +211,9 @@ def main():
                     outstr += " " + val
                 else:
                     outstr += " " * (indent_value - strlen) + val
-            if remarkonly and lastblank:
+            if remarkonly and tablecounter > 0:
+                outstr = "# " + remark.strip()
+            elif remarkonly and lastblank:
                 outstr = "# " + remark.strip()
                 lastblank = True
             elif remark is not None:
