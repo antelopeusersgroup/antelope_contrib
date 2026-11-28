@@ -9,8 +9,8 @@ except Exception as __:
 from obspy import UTCDateTime
 
 # Import Antelope modules
-#import antelope.datascope as ds
-#import antelope.stock as stock
+# import antelope.datascope as ds
+# import antelope.stock as stock
 import antelope.elog as elog
 
 sys.path.append(os.environ["ANTELOPE"] + "/contrib/data/python")

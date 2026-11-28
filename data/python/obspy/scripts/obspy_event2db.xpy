@@ -70,7 +70,7 @@ db = ds.dbopen(dbname, "r+")
 for ndx in range(len(args) - 1):
     filename = args[ndx]
     try:
-        cat = read_events(filename, format=catalogformat )
+        cat = read_events(filename, format=catalogformat)
     except Exception as e:
         print("problem reading event file %s" % filename)
         print("maybe the automatic detection of the format did not work?")
