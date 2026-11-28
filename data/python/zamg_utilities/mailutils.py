@@ -105,14 +105,14 @@ def send_multipartemail(
 
     retcode = True
     if one_email:  # one email to many recipients
-        destination = address_separator.join(receivers)
+        #destination = address_separator.join(receivers)
         msgbody = multipartemail(
-            sender, destination, subject, htmlcode, text, attachment=attachment
+            sender, receivers, subject, htmlcode, text, attachment=attachment
         )
         try:
             smtp = smtplib.SMTP(mailhost)
             smtp.sendmail(sender, destination, msgbody)
-        except smtplib.SMTPException as __:
+        except smtplib.SMTPException as emsg:
             elog.notify("problem sending email to %s" % destination)
             smtp.close()
             retcode = False
