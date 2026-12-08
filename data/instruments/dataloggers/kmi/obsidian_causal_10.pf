@@ -2,15 +2,19 @@ category	Kinemetrics
 configuration	Obsidian Causal Filter 10Vpp Input
 
 originator	Mathias Franke
-last_modified	April 07, 2023
+last_modified	November 23, 2026
+
+# Change note:
+# i. Changed the SEED channel name from CPU to ACP.
+# ii. Changed the gnom value of the phase Arr to the scale factor from ns to s.
 
 description	KMI Obsidian Causal w 10Vpp Input
 dfile obsidian_c_10pp
 info &Literal{
 This are the decimation FIR filters with a final causal brickwall filter.
 This is the configuration for an Obsidian recorder set to 10Vpp input.
-The information was derived from Kinemetrics Application Note 39F.
-State-Of-Health channels are included.
+The information was derived from Kinemetrics Application Note 39H.
+State-Of-Health channels in SEED naming convention are included.
 }
 
 
@@ -107,7 +111,16 @@ response	&datafile(responses/coefB2C-60)
 samplerate	5000
 }
 
-soh		LCE LCQ LEC LEP LKI CPU
+# State of Health streams in SEED convention
+# Default Obsidian channel names translation by orb2orb
+# cpu -> ACP
+# deg -> LKI
+# vec -> LEC
+# vep -> LEP
+# lce -> LCE
+# lcq -> LCQ
+
+soh		LCE LCQ LEC LEP LKI ACP
 
 LCE	&Arr{
 stages		phase
@@ -149,7 +162,7 @@ samprate	1
 rsptype		t
 }
 
-CPU	&Arr{
+ACP	&Arr{
 stages		load
 iunits		counts
 ounits		counts
@@ -159,7 +172,7 @@ rsptype		c
 
 phase &Arr{
 gtype		clock phase
-gnom		1000000
+gnom		1000000000
 iunits		s
 ounits		counts
 sn		datalogger
@@ -198,6 +211,7 @@ sn		datalogger
 
 load &Arr{
 gtype		cpu load
+gnom		100
 iunits		counts
 ounits		counts
 sn		datalogger

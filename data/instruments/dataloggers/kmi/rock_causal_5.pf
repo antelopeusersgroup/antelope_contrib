@@ -4,7 +4,7 @@ configuration	Rock Causal Filter 5Vpp Input
 originator	Mathias Franke
 last_modified	September 2, 2019
 
-description	KMI Rock Acausal w 5Vpp Input
+description	KMI Rock Causal w 5Vpp Input
 dfile rock_c_5pp
 info &Literal{
 This are the decimation FIR filters with a final causal brickwall filter.
