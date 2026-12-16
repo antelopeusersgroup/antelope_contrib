@@ -24,7 +24,8 @@ buffers, before they can be guaranteed to be full, in order to
 reduce the latency added by this program.
 
 By default, if the original packet from the ORB is already a
-512, 256 or 128-byte miniSEED record it is not repackaged and no
-delay is incurred.
+512, 256 or 128-byte miniSEED record, no longer than the record
+length requested with `-l`, it is not repackaged and no delay is
+incurred.
 
 See the [orb2ringserver man page](orb2ringserver.md) for further information.

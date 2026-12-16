@@ -23,7 +23,8 @@ Contributed: NO BRTT support -- please contact author.
 \fBorb2ringserver\fP collects selected time series packets from an
 orbserver(1), converts the data to 512-byte miniSEED records and
 transmits the records to a ringserver (via DataLink).  If the orb
-packet already contains a 512-byte miniSEED record it is forwarded
+packet already contains a 512, 256 or 128-byte miniSEED record no
+longer than the requested record length (see \fB-l\fP) it is forwarded
 as-is.  The ringserver program is commonly configured to serve the
 data via the SeedLink protocol.
 
@@ -33,8 +34,8 @@ series.  This allows the program to create full and efficient miniSEED
 records, but also introduces a slight delay or latency in the data
 transmission.  The amount of delay depends on the sample rate of the
 data and the compressability of the series, for most purposes it is
-inconsequential.  If the original packet from the ORB is already a
-512-byte miniSEED record no delay is incurred.
+inconsequential.  No delay is incurred for miniSEED records that are
+forwarded as-is.
 
 The orbserver and ringserver are specified as \fIhost\fP:\fIport\fP.
 Both host and port may be empty (blank), in which case \fIhost\fP
@@ -67,8 +68,8 @@ program.  The mechanism is turned off by default (a value of zero).
 .IP "-l reclen"
 Specify the miniSEED record length to create, with a default of 512
 bytes.  Other common options are 256 or 128 for reduced latency.
-Note that this option does not effect data that are already miniSEED
-records, which are forwarded directly.
+Data that are already miniSEED records of this length or shorter are
+forwarded directly, longer records are re-packaged to this length.
 
 .IP "-I [21I]"
 Specify the miniSEED encoding to use for 32-bit integers.  A value
