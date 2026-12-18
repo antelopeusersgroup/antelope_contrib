@@ -2,14 +2,16 @@ category	Kinemetrics
 configuration	Etna-2 Acausal Filter 5Vpp Input
 
 originator	Mathias Franke
-last_modified	August 8, 2024 by Frank Vernon updating info
+last_modified	November 23, 2026 by Mathias Franke updating info
+
+# Changed the gnom value of the phase Arr to the scale factor from ns to s.
 
 description	KMI Etna-2 Acausal
 dfile etna2_ac
 info &Literal{
 These are the decimation FIR filters with a final acausal brickwall filter.
-The information was derived from Kinemetrics Document 300905 Revision X5.
-State-Of-Health channels are included.
+The information was confirmed in Kinemetrics Application Note 39H.
+State-Of-Health channels in SEED naming convention are included.
 
 Etna-2 can have different full scale ranges.  The FS ranges and sensor pf files are:
 	1 g FS	episensor_2_5vpg.pf
@@ -71,7 +73,16 @@ decifac	2
 response	&datafile(responses/coefB2-80)
 }
 
-soh		LCE LCQ VEC VEP LKI 
+# State of Health streams in SEED convention
+# Default Etna-2 channel names translation by orb2orb
+# cpu -> ACP
+# deg -> LKI
+# vec -> LEC
+# vep -> LEP
+# lce -> LCE
+# lcq -> LCQ
+
+soh		LCE LCQ LEC LEP LKI ACP
 
 LCE	&Arr{
 stages		phase
@@ -89,19 +100,19 @@ samprate	1
 rsptype 	p
 }
 
-VEC	&Arr{
+LEC	&Arr{
 stages		mamp
 iunits		A
 ounits		counts
-samprate	0.1
+samprate	1
 rsptype		i
 }
 
-VEP	&Arr{
+LEP	&Arr{
 stages		mvolt
 iunits		V
 ounits		counts
-samprate	0.1
+samprate	1
 rsptype		v
 }
 
@@ -113,9 +124,17 @@ samprate	1
 rsptype		t
 }
 
+ACP	&Arr{
+stages		load
+iunits		counts
+ounits		counts
+samprate	1
+rsptype		c
+}
+
 phase &Arr{
 gtype		clock phase
-gnom		1000000
+gnom		1000000000
 iunits		s
 ounits		counts
 sn		datalogger
@@ -152,3 +171,10 @@ ounits		counts
 sn		datalogger
 }
 
+load &Arr{
+gtype		cpu load
+gnom		100
+iunits		counts
+ounits		counts
+sn		datalogger
+}

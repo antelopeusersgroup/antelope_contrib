@@ -1,0 +1,254 @@
+category	Kinemetrics
+configuration	Pebble Acausal Filter 40Vpp Input-SEED SOH
+
+originator	Mathias Franke
+last_modified	November 13, 2026
+
+description	KMI Pebble Acausal w 40Vpp Input
+dfile pebble_ac_40pp
+info &Literal{
+This are the decimation FIR filters with a final acausal brickwall filter.
+This is the configuration for a Pebble recorder set to 40Vpp input.
+The information was derived from Kinemetrics Application Note 39H.
+State-Of-Health channels in SEED naming convention are included.
+}
+
+
+streams		2000sps 1000sps 500sps 250sps 200sps 100sps 50sps 20sps 10sps 1sps
+
+# definitions of streams
+2000sps	  2000 a/d coefB2_80
+1000sps	  1000 a/d coefB2_80 coefB2_80
+500sps	  500 a/d coefB2_80 coefA2_20 coefB2_80
+250sps	  250 a/d coefB2_80 coefA2_20 coefA2_20 coefB2_80
+200sps	  200 a/d coefB2_80 coefA5_50 coefB2_80
+100sps	  100 a/d coefB2_80 coefA5_50 coefA2_20 coefB2_80
+50sps	  50 a/d coefB2_80 coefA5_50 coefA2_20 coefA2_20 coefB2_80
+20sps	  20 a/d coefB2_80 coefA5_50 coefA5_50 coefA2_20 coefB2_80
+10sps	  10 a/d coefB2_80 coefA5_50 coefA5_50 coefA2_20 coefA2_20 coefB2_80
+1sps	  1 a/d coefB2_80 coefA5_50 coefA5_50 coefA5_50 coefA2_20 coefA2_20 coefA2_20 coefB2_80
+
+gains		419430		# in units of counts/volt
+# Stages
+a/d	&Arr{
+samprate	4000
+gtype		digitizer
+iunits		V
+ounits		counts
+sn		datalogger
+}
+
+coefB2_80	&Arr{ # first and intermediate filter
+gtype	FIR_decimator
+decifac	2
+response	&datafile(responses/coefB2-80)
+}
+
+coefA2_20	&Arr{ # an intermediate filter
+gtype	FIR_decimator
+decifac	2
+response	&datafile(responses/coefA2-20)
+}
+
+coefA5_50	&Arr{ # an intermediate filter
+gtype	FIR_decimator
+decifac	5
+response	&datafile(responses/coefA5-50)
+}
+
+coefB2C_80	&Arr{ # a causal brickwall filter
+gtype	FIR_decimator
+decifac	2
+response	&datafile(responses/coefB2C-80)
+}
+
+# State of Health streams in Seed convention
+# Default Pebble channel names translation by orb2orb
+# cpu -> ACP
+# deg -> LKI
+# vec -> LEC
+# vep -> LEP
+# vsp -> LEV
+# vca -> LEA
+# lcq -> LCQ alternative lcp -> LCQ
+# lce -> LCE
+# vco -> LCO
+# u11, u12, u13 -> LMZ, LMN, LME
+#
+soh	LKI LEP LEC LEV LEA LCQ LCE ACP LMZ LMN LME LCO
+#Pebble default: deg vep vec vsp vca lcq lce cpu
+#Pebble advanced: deg vep vec vsp vca lcq lce cpu u11 u12 u13 vco lcp
+
+ACP	&Arr{
+stages		load
+iunits		counts
+ounits		counts
+samprate	1
+rsptype		c
+}
+
+LCE	&Arr{
+stages		phase
+iunits		s
+ounits		counts
+samprate	1
+rsptype		T
+}
+
+LCQ	&Arr{
+stages		clk_qual
+iunits		percent
+ounits		counts
+samprate	1
+rsptype 	p
+}
+
+LEC	&Arr{
+stages		mamp
+iunits		A
+ounits		counts
+samprate	1
+rsptype		i
+}
+
+LEP	&Arr{
+stages		mvolt
+iunits		V
+ounits		counts
+samprate	1
+rsptype		v
+}
+
+LEA	&Arr{
+stages		sensor_mamp
+iunits		A
+ounits		counts
+samprate	1
+rsptype		i
+}
+
+LEV	&Arr{
+stages		sensor_mvolt
+iunits		V
+ounits		counts
+samprate	1
+rsptype		v
+}
+
+LKI	&Arr{
+stages		temp
+iunits		Celsius
+ounits		counts
+samprate	1
+rsptype		t
+}
+
+LMZ &Arr{
+stages      mpos
+iunits      V
+ounits      counts
+samprate    1
+rsptype     v
+}
+
+LMN &Arr{
+stages      mpos
+iunits      V
+ounits      counts
+samprate    1
+rsptype     v
+}
+
+LME &Arr{
+stages      mpos
+iunits      V
+ounits      counts
+samprate    1
+rsptype     v
+}
+
+LCO	&Arr{
+stages		vco_value
+iunits		counts
+ounits		counts
+samprate	1
+rsptype		N
+}
+
+phase &Arr{
+gtype		clock phase
+gnom		1000000000
+iunits		s
+ounits		counts
+sn		datalogger
+}
+
+clk_qual &Arr{
+gtype		clock quality
+iunits		percent
+ounits		counts
+sn		datalogger
+}
+
+mamp &Arr{
+gtype		current meter
+gnom		1000
+iunits		A
+ounits		counts
+sn		datalogger
+}
+
+mvolt &Arr{
+gtype		volt meter
+gnom		1000
+iunits		V
+ounits		counts
+sn		datalogger
+}
+
+sensor_mamp &Arr{
+gtype		current meter
+gnom		1000
+iunits		A
+ounits		counts
+sn		datalogger
+}
+
+sensor_mvolt &Arr{
+gtype		volt meter
+gnom		1000
+iunits		V
+ounits		counts
+sn		datalogger
+}
+
+temp &Arr{
+gtype		thermometer
+gnom		10
+iunits		Celsius
+ounits		counts
+sn		datalogger
+}
+
+load &Arr{
+gtype		cpu load
+gnom        100
+iunits		counts
+ounits		counts
+sn		datalogger
+}
+
+mpos &Arr{
+gtype       mass position
+gnom        1000
+iunits      V
+ounits      counts
+sn      datalogger
+}
+
+vco_value &Arr{
+gtype       vco
+iunits      counts
+ounits      counts
+sn      datalogger
+}

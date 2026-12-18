@@ -17,7 +17,11 @@ DATA=     etna.pf \
     obsidian_acausal_40.pf \
     obsidian_causal_5.pf \
     obsidian_causal_10.pf \
-    obsidian_causal_40.pf
+    obsidian_causal_40.pf \
+    pebble_acausal_20.pf \
+    pebble_acausal_40.pf \
+    pebble_causal_20.pf \
+    pebble_causal_40.pf
 
 
 SUBDIR=/contrib
