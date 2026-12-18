@@ -377,7 +377,10 @@ handlestream (char *streamname, char *typename, PktChannel *pktchan,
 
   origreclen = ms_detect (rawpacket + 14, (nbytes - 14));
 
-  if (origreclen == 512 || origreclen == 256 || origreclen == 128)
+  /* Forward original records only if they are no longer than the requested
+   * record length (-l), otherwise re-package the unstuffed samples. */
+  if ((origreclen == 512 || origreclen == 256 || origreclen == 128) &&
+      origreclen <= msreclen)
   {
     /* Antelope miniSEED packet. */
     if (verbose >= 2)
@@ -462,9 +465,9 @@ handlestream (char *streamname, char *typename, PktChannel *pktchan,
     {
       if (verbose >= 2)
       {
-        ms_log (0, "%s(): streamname=%s mst->samprate=%.2lf GAP flushfast=%.2lf@%" PRId64 " flushflag=%d\n",
+        ms_log (0, "%s(): streamname=%s mst->samprate=%.2lf GAP flushfast=%.2lf@%.2lf flushflag=%d\n",
                 __func__, streamname, mst->samprate, flushfastrate,
-                MS_HPTIME2EPOCH (flushfastduration), 1);
+                (double)MS_HPTIME2EPOCH (flushfastduration), 1);
       }
       if ((recordspacked = packtrace (existing_mst, 1)) < 0)
       {
@@ -476,9 +479,9 @@ handlestream (char *streamname, char *typename, PktChannel *pktchan,
     /* Pack data for this SEED NSLC. */
     if (verbose >= 2)
     {
-      ms_log (0, "%s(): streamname=%s mst->samprate=%.2lf nsamples = %" PRId64 " flushfast=%.2lf@%" PRId64 " flushflag=%d\n",
+      ms_log (0, "%s(): streamname=%s mst->samprate=%.2lf nsamples = %" PRId64 " flushfast=%.2lf@%.2lf flushflag=%d\n",
               __func__, streamname, mst->samprate, mst->numsamples, flushfastrate,
-              MS_HPTIME2EPOCH (flushfastduration), flushflag);
+              (double)MS_HPTIME2EPOCH (flushfastduration), flushflag);
     }
     if ((recordspacked = packtrace (mst, flushflag)) < 0)
     {

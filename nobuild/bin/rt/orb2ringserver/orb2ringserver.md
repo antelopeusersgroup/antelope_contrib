@@ -32,9 +32,9 @@
 
 ## <a id='description'>Description</a>
 
-<p ><b>orb2ringserver</b> collects selected time series packets from an orbserver(1), converts the data to 512-byte miniSEED records and transmits the records to a ringserver (via DataLink).  If the orb packet already contains a 512-byte miniSEED record it is forwarded as-is.  The ringserver program is commonly configured to serve the data via the SeedLink protocol.</p>
+<p ><b>orb2ringserver</b> collects selected time series packets from an orbserver(1), converts the data to 512-byte miniSEED records and transmits the records to a ringserver (via DataLink).  If the orb packet already contains a 512, 256 or 128-byte miniSEED record no longer than the requested record length (see <b>-l</b>) it is forwarded as-is.  The ringserver program is commonly configured to serve the data via the SeedLink protocol.</p>
 
-<p >Due to the differences between ORB packet lengths and miniSEED records, the program maintains a small internal buffer for each time series.  This allows the program to create full and efficient miniSEED records, but also introduces a slight delay or latency in the data transmission.  The amount of delay depends on the sample rate of the data and the compressability of the series, for most purposes it is inconsequential.  If the original packet from the ORB is already a 512-byte miniSEED record no delay is incurred.</p>
+<p >Due to the differences between ORB packet lengths and miniSEED records, the program maintains a small internal buffer for each time series.  This allows the program to create full and efficient miniSEED records, but also introduces a slight delay or latency in the data transmission.  The amount of delay depends on the sample rate of the data and the compressability of the series, for most purposes it is inconsequential.  No delay is incurred for miniSEED records that are forwarded as-is.</p>
 
 <p >The orbserver and ringserver are specified as <i>host</i>:<i>port</i>. Both host and port may be empty (blank), in which case <i>host</i> defaults to <b>localhost</b>, and port defaults to <b>6510</b> (for the orbserver) or <b>16000</b> (for the ringserver).  The orbserver port may be either an explicit number, or an alphanumeric name which is looked up in the file <i>$ANTELOPE/data/pf/orbserver_names.pf</i>.</p>
 
@@ -54,7 +54,7 @@
 
 <b>-l reclen</b>
 
-<p style="padding-left: 30px;">Specify the miniSEED record length to create, with a default of 512 bytes.  Other common options are 256 or 128 for reduced latency. Note that this option does not effect data that are already miniSEED records, which are forwarded directly.</p>
+<p style="padding-left: 30px;">Specify the miniSEED record length to create, with a default of 512 bytes.  Other common options are 256 or 128 for reduced latency. Data that are already miniSEED records of this length or shorter are forwarded directly, longer records are re-packaged to this length.</p>
 
 <b>-I [21I]</b>
 
